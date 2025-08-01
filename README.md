@@ -1,0 +1,40 @@
+# unicap
+Tired of using complex software like Sunshine/Moonlight or Steam Link that can't work in Docker containers, or in headless X servers? You can use *unicap*! It's easy to start; it connects to **specified X server** without any constrains, and shares your screen over the local network using TCP and **mpegts**, with very small delay (thanks to it's simplicity) using **VAAPI** to encode video, and you can connect to it by any means (in web browser, using VLC media player, or any other "network video reader").
+
+*\* if attaching to video stream via webpage JavaScript, you may need to use WebSockets, and you can use solution like [websockify](https://github.com/novnc/websockify)*
+
+## Running
+You can build unicap yourself (check `CMakeLists.txt` for dependencies) or download already built executable from the *Release* page. When downloaded, on some systems you may need to set app as executable:
+```bash
+chmod +x ./unicap
+```
+After that, you can run unicap from the terminal with just:
+```bash
+./unicap
+```
+To view the stream now, you can connect to it via `tcp://<server IP>:<port of the stream>`. In example below, we will use `localhost` as example, playing back in using `ffplay` (FFmpeg player) as fast as possible:
+```bash
+ffplay -fflags nobuffer -flags low_delay -framedrop tcp://localhost:5000
+```
+If you use VLC media player, you will experience a big delays (video will not be transported in real time), since it uses options like `network caching`. Try to disable such options, to get real time experience. Using `ffplay` command from above, real time streaming is guaranteed.
+
+## Executable options and usage
+```
+  --help        displays help and exits
+  --framerate   sets how many frames per second (FPS) is captured. default value is 60.
+  --encoder     specifies what video encoder to use. you may view the list of available encoders with "ffmpeg -encoders | grep vaapi". default encoder is h264_vaapi.
+  --renderer    specifies path to the hardware DRI device for accelerated video encoding. by default, it uses generic /dev/dri/renderD128.
+  --quality     sets quality of the picture using CQP standard. 0 is the best quality, while 51 is the worst. default value is 26.
+  --port        specifies which local port to use for streaming. default port is 5000.
+
+environment variables:
+  DISPLAY       sets what X display to use for capture
+  XAUTHORITY    specifies cookie path for display authorization. if the display doesn't use auth, or if the cookie is located at default path, you don't need to provide it.
+```
+
+## Note
+unicap currently doesn't provide any authentication or security for sharing, so it is recommended to use it only on local, trusted network.
+
+I know that the whole code is currently under just `main` function, but it's the best option currently, please don't judge.
+
+unicap is part of the **ZeroGrid** project.
