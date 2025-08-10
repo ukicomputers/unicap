@@ -3,6 +3,8 @@ Tired of using complex software like Sunshine/Moonlight or Steam Link that can't
 
 *\* if attaching to video stream via webpage JavaScript, you may need to use WebSockets, and you can use solution like [websockify](https://github.com/novnc/websockify)*
 
+You can also view video demo [here](https://youtu.be/I8Uv1BbS0d0) (YouTube).
+
 ## Running
 You can build unicap yourself (check `CMakeLists.txt` for dependencies) or download already built executable from the *Release* page. When downloaded, on some systems you may need to set app as executable:
 ```bash
